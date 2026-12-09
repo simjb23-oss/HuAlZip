@@ -17,6 +17,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="ginger.ico" />
-    <None Include="engine\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="engine\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>
