@@ -1,7 +1,7 @@
 using System.IO;
 using System.Windows;
 
-namespace GingerZip;
+namespace HuAlZip;
 
 public partial class App : Application
 {
@@ -28,8 +28,8 @@ public partial class App : Application
         if (a.Length >= 1 && a[0] == "--register") { Shell.Register(); Shutdown(); return; }
         if (a.Length >= 1 && a[0] == "--unregister") { Shell.Unregister(); Shutdown(); return; }
         var main = new MainWindow(); MainWindow = main; main.Show();
-        // 개발용: GINGERZIP_SNAPSHOT=파일.png;초 → 그 시간 뒤 창을 그림으로 저장하고 끝낸다(화면 캡처 없이 창만)
-        if (Environment.GetEnvironmentVariable("GINGERZIP_SNAPSHOT") is { } snap)
+        // 개발용: HUALZIP_SNAPSHOT=파일.png;초 → 그 시간 뒤 창을 그림으로 저장하고 끝낸다(화면 캡처 없이 창만)
+        if (Environment.GetEnvironmentVariable("HUALZIP_SNAPSHOT") is { } snap)
         {
             var parts = snap.Split(';'); var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(parts.Length > 1 ? double.Parse(parts[1]) : 3) };
             t.Tick += (_, _) => { t.Stop(); Snapshot(main, parts[0]); Shutdown(); }; t.Start();

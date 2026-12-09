@@ -3,7 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace GingerZip;
+namespace HuAlZip;
 
 public record Entry(string Path, long Size, long Packed, DateTime? Modified, bool IsDir);
 

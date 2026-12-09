@@ -5,8 +5,8 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>GingerZip</AssemblyName>
-    <Product>GingerZip</Product>
+    <AssemblyName>HuAlZip</AssemblyName>
+    <Product>HuAlZip</Product>
     <Version>0.1.0</Version>
     <ApplicationIcon>ginger.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

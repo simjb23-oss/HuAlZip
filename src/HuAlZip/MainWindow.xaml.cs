@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 
-namespace GingerZip;
+namespace HuAlZip;
 
 public class Row
 {
@@ -65,7 +65,7 @@ public partial class MainWindow : Window
     public async Task OpenAsync(string file)
     {
         _archive = file; _password = null;
-        Title = $"{System.IO.Path.GetFileName(file)} — 생강집"; Sub.Text = file;
+        Title = $"{System.IO.Path.GetFileName(file)} — 휴알집"; Sub.Text = file;
         Busy(true, "목록을 읽는 중…");
         while (true)
         {
@@ -83,7 +83,7 @@ public partial class MainWindow : Window
                 _password = Ask.Password(this, System.IO.Path.GetFileName(file));
                 if (_password == null) { Busy(false, "비밀번호를 넣지 않아 열지 않았습니다"); return; }
             }
-            catch (Exception ex) { _archive = null; Busy(false, ex.Message); MessageBox.Show(this, ex.Message, "생강집"); return; }
+            catch (Exception ex) { _archive = null; Busy(false, ex.Message); MessageBox.Show(this, ex.Message, "휴알집"); return; }
         }
     }
 
@@ -93,7 +93,7 @@ public partial class MainWindow : Window
         var sw = System.Diagnostics.Stopwatch.StartNew();
         try { await work(new Progress<int>(v => Bar.Value = v), _cts.Token); Busy(false, $"끝났습니다 · {sw.Elapsed.TotalSeconds:0.0}초"); }
         catch (OperationCanceledException) { Busy(false, "멈췄습니다"); }
-        catch (Exception ex) { Busy(false, ex.Message); MessageBox.Show(this, ex.Message, "생강집"); }
+        catch (Exception ex) { Busy(false, ex.Message); MessageBox.Show(this, ex.Message, "휴알집"); }
     }
 
     async void Extract_Click(object s, RoutedEventArgs e) => await ExtractTo(null);
@@ -162,7 +162,7 @@ public partial class MainWindow : Window
     async void Items_DoubleClick(object s, System.Windows.Input.MouseButtonEventArgs e)
     {
         if (_archive == null || Items.SelectedItem is not Row r || r.E.IsDir) return;
-        var tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "GingerZip", Guid.NewGuid().ToString("N")[..8]);
+        var tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "HuAlZip", Guid.NewGuid().ToString("N")[..8]);
         await RunAsync("미리 여는 중…", (p, ct) => Engine.ExtractAsync(_archive, tmp, _password, new[] { r.Path }, true, p, ct));
         var f = System.IO.Path.Combine(tmp, r.Path);
         if (File.Exists(f)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(f) { UseShellExecute = true });

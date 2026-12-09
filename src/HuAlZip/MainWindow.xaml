@@ -1,5 +1,5 @@
-<Window x:Class="GingerZip.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="생강집" Width="980" Height="640" MinWidth="720" MinHeight="460" Background="{StaticResource Bg}" AllowDrop="True" WindowStartupLocation="CenterScreen" Icon="ginger.ico">
+<Window x:Class="HuAlZip.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="휴알집" Width="980" Height="640" MinWidth="720" MinHeight="460" Background="{StaticResource Bg}" AllowDrop="True" WindowStartupLocation="CenterScreen" Icon="ginger.ico">
   <Grid>
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <!-- 상단 바 -->
@@ -7,7 +7,7 @@
       <DockPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
           <Image Source="ginger.ico" Width="30" Height="30"/>
-          <StackPanel Margin="10,0,0,0"><TextBlock Text="생강집" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+          <StackPanel Margin="10,0,0,0"><TextBlock Text="휴알집" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
             <TextBlock x:Name="Sub" Text="파일을 끌어다 놓으세요" FontSize="11.5" Foreground="{StaticResource Muted}"/></StackPanel>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

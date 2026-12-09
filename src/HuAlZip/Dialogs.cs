@@ -4,13 +4,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace GingerZip;
+namespace HuAlZip;
 
-/// <summary>설정: %AppData%\GingerZip\settings.json</summary>
+/// <summary>설정: %AppData%\HuAlZip\settings.json</summary>
 public static class Settings
 {
     record Data(int Parallel, bool Overwrite, bool OpenAfter, bool AskDest, string Format, int Level);
-    static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GingerZip", "settings.json");
+    static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HuAlZip", "settings.json");
     static Data D = Load();
     static Data Load() { try { return JsonSerializer.Deserialize<Data>(File.ReadAllText(FilePath))!; } catch { return new(Math.Clamp(Environment.ProcessorCount / 2, 2, 8), false, true, false, "zip", 5); } }
     static void Save() { Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!); File.WriteAllText(FilePath, JsonSerializer.Serialize(D)); }
@@ -90,7 +90,7 @@ public class SettingsWindow : Window
 {
     public SettingsWindow()
     {
-        var d = UI.Dialog(null, "", 0); Title = "생강집 설정"; Width = 460; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterOwner; Background = Brushes.White; FontFamily = d.FontFamily;
+        var d = UI.Dialog(null, "", 0); Title = "휴알집 설정"; Width = 460; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterOwner; Background = Brushes.White; FontFamily = d.FontFamily;
         var par = new Slider { Minimum = 1, Maximum = Math.Max(2, Environment.ProcessorCount), Value = Settings.Parallel, IsSnapToTickEnabled = true, TickFrequency = 1 };
         var parL = UI.Label(""); void upd() => parL.Text = $"동시에 풀 압축 파일 수: {(int)par.Value}개 (이 PC 코어 {Environment.ProcessorCount}개)"; upd();
         par.ValueChanged += (_, _) => { Settings.Parallel = (int)par.Value; upd(); };
@@ -98,7 +98,7 @@ public class SettingsWindow : Window
         var reg = UI.Btn("기본 프로그램으로 등록", true); reg.Margin = new Thickness(0);
         var def = UI.Btn("Windows 기본 앱 설정 열기"); var unreg = UI.Btn("등록 해제");
         var regState = UI.Label("");
-        reg.Click += (_, _) => { Shell.Register(); regState.Text = "✓ 등록했습니다. 압축 파일 오른쪽 클릭 메뉴에 「생강집」이 생깁니다. Windows 는 기본 앱을 프로그램이 직접 바꾸지 못하게 막으니, 열리는 설정 화면에서 「생강집」을 골라 주세요."; Shell.OpenDefaultAppsSettings(); };
+        reg.Click += (_, _) => { Shell.Register(); regState.Text = "✓ 등록했습니다. 압축 파일 오른쪽 클릭 메뉴에 「휴알집」이 생깁니다. Windows 는 기본 앱을 프로그램이 직접 바꾸지 못하게 막으니, 열리는 설정 화면에서 「휴알집」을 골라 주세요."; Shell.OpenDefaultAppsSettings(); };
         def.Click += (_, _) => Shell.OpenDefaultAppsSettings();
         unreg.Click += (_, _) => { Shell.Unregister(); regState.Text = "등록을 해제했습니다."; };
         Content = new StackPanel
@@ -126,7 +126,7 @@ public class ProgressWindow : Window
     readonly TextBlock _t = new() { Margin = new Thickness(0, 0, 0, 10), TextTrimming = TextTrimming.CharacterEllipsis };
     public ProgressWindow()
     {
-        Title = "생강집"; Width = 420; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterScreen; Background = Brushes.White; Topmost = true;
+        Title = "휴알집"; Width = 420; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterScreen; Background = Brushes.White; Topmost = true;
         FontFamily = new FontFamily("Pretendard, Malgun Gothic, Segoe UI");
         Content = new StackPanel { Margin = new Thickness(20), Children = { _t, _bar } };
     }
@@ -140,7 +140,7 @@ public class ProgressWindow : Window
             {
                 try { await Engine.ExtractAsync(f, destOf(f), pw, null, Settings.Overwrite, new Progress<int>(v => _bar.Value = v), CancellationToken.None); break; }
                 catch (Exception ex) when (ex.Message.Contains("비밀번호") && (pw = Ask.Password(this, Path.GetFileName(f))) != null) { }
-                catch (Exception ex) { MessageBox.Show(this, ex.Message, "생강집"); break; }
+                catch (Exception ex) { MessageBox.Show(this, ex.Message, "휴알집"); break; }
             }
         }
         Close();
