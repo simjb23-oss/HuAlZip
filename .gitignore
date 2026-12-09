@@ -1,0 +1,6 @@
+bin/
+obj/
+publish/
+src/GingerZip/engine/
+*.user
+icon256.png
